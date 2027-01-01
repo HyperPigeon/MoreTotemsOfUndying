@@ -90,7 +90,7 @@ public class FollowZombieSummonerGoal extends Goal {
 
 
     private void method_23345() {
-        BlockPos blockPos = new BlockPos(this.summoner.blockPosition());
+        BlockPos blockPos = this.summoner.blockPosition();
 
         for(int i = 0; i < 10; ++i) {
             int j = this.method_23342(-3, 3);
@@ -126,7 +126,7 @@ public class FollowZombieSummonerGoal extends Goal {
             if (!this.field_21078 && blockState.getBlock() instanceof LeavesBlock) {
                 return false;
             } else {
-                BlockPos blockPos2 = blockPos.subtract(new BlockPos(this.minion.blockPosition()));
+                BlockPos blockPos2 = blockPos.subtract(this.minion.blockPosition());
                 return this.world.noCollision(this.minion, this.minion.getBoundingBox().move(blockPos2));
             }
         }
